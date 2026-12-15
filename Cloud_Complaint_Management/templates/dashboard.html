@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Complaint tracker | CivicDesk{% endblock %}
+{% block content %}
+<section class="page-intro dashboard-intro">
+  <div><div class="breadcrumbs"><a href="{{ url_for('home') }}">Overview</a><span>/</span><b>Complaint tracker</b></div><span class="section-kicker">STUDENT WORKSPACE</span><h1>Complaint tracker<span class="title-period">.</span></h1><p>A clear view of the concerns submitted and the latest status recorded by the administration.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('submit') }}"><span class="btn-plus">＋</span> New complaint <span>↗</span></a>
+</section>
+{% set ns = namespace(pending=0, progress=0, resolved=0) %}
+{% for complaint in complaints %}{% if complaint.status == 'Pending' %}{% set ns.pending = ns.pending + 1 %}{% elif complaint.status == 'In Progress' %}{% set ns.progress = ns.progress + 1 %}{% elif complaint.status == 'Resolved' %}{% set ns.resolved = ns.resolved + 1 %}{% endif %}{% endfor %}
+<section class="tracker-metrics">
+  <article class="tracker-metric metric-total"><span class="tracker-metric-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><div><small>ALL SUBMISSIONS</small><strong>{{ complaints|length }}</strong><span>Recorded complaints</span></div></article>
+  <article class="tracker-metric metric-pending"><span class="tracker-metric-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><div><small>PENDING</small><strong>{{ ns.pending }}</strong><span>Awaiting review</span></div></article>
+  <article class="tracker-metric metric-progress"><span class="tracker-metric-icon"><svg viewBox="0 0 24 24"><path d="M4 18h4l3-5 3 2 5-8"/><path d="M15 7h4v4"/></svg></span><div><small>IN PROGRESS</small><strong>{{ ns.progress }}</strong><span>Being addressed</span></div></article>
+  <article class="tracker-metric metric-resolved"><span class="tracker-metric-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><div><small>RESOLVED</small><strong>{{ ns.resolved }}</strong><span>Marked complete</span></div></article>
+</section>
+<section class="surface-card records-card">
+  <div class="records-heading"><div><span class="section-kicker">YOUR RECORDS</span><h2>All complaints</h2><p>Search and filter the complaint register.</p></div><div class="records-tools"><label class="search-control"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="complaint-search" type="search" placeholder="Search complaints..." aria-label="Search complaints"></label><label class="filter-control"><span>STATUS</span><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In progress</option><option value="Resolved">Resolved</option></select></label></div></div>
+  {% if complaints %}
+  <div class="table-scroll"><table class="records-table"><thead><tr><th>REFERENCE</th><th>COMPLAINT DETAILS</th><th>SUBMITTED BY</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="complaint-list">
+    {% for complaint in complaints %}
+    <tr data-status="{{ complaint.status }}" data-search="{{ (complaint.title ~ ' ' ~ complaint.name ~ ' ' ~ complaint.category ~ ' #' ~ complaint.id)|lower }}">
+      <td><span class="table-reference">#{{ '%04d'|format(complaint.id) }}</span></td>
+      <td><div class="table-issue"><b>{{ complaint.title }}</b><small>{{ complaint.category }}</small></div></td>
+      <td><span class="table-user"><i>{{ complaint.name[:1]|upper }}</i>{{ complaint.name }}</span></td>
+      <td><span class="table-date">{{ complaint.created_at.strftime('%d %b %Y') }}</span></td>
+      <td><span class="status-chip {% if complaint.status == 'Resolved' %}status-resolved{% elif complaint.status == 'In Progress' %}status-inprogress{% else %}status-pending{% endif %}"><i></i>{{ complaint.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody></table></div>
+  <div class="filter-empty" id="empty-filter" hidden><span class="empty-search-icon">⌕</span><b>No matching complaints</b><small>Try another search term or select a different status.</small></div>
+  {% else %}
+  <div class="empty-records"><div class="empty-record-art"><span>＋</span></div><span class="section-kicker">NOTHING HERE YET</span><h3>Your complaint register is ready.</h3><p>Once you submit a concern, it will appear here with its reference number and current status.</p><a class="btn btn-primary" href="{{ url_for('submit') }}">Submit your first complaint <span>↗</span></a></div>
+  {% endif %}
+  <div class="records-footer"><span><i class="footer-info">i</i> Statuses show the latest update saved by the administration.</span><a href="{{ url_for('submit') }}">Raise another concern ↗</a></div>
+</section>
+{% endblock %}

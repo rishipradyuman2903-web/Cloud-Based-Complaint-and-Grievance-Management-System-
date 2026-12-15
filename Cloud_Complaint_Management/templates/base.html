@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13253b">
+  <meta name="description" content="CivicDesk is a centralized platform for submitting campus concerns and tracking their resolution.">
+  <title>{% block title %}CivicDesk | Campus Resolution Hub{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="CivicDesk home">
+          <span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 34 11.5v17L20 36.5 6 28.5v-17L20 3.5Z"/><path d="M13 20.5 18 25l9-10"/></svg></span>
+          <span class="brand-name">civic<span>desk</span><small>CAMPUS RESOLUTION HUB</small></span>
+        </a>
+        <button class="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Overview</a>
+          <a class="{% if request.endpoint == 'submit' %}active{% endif %}" href="{{ url_for('submit') }}">Submit a complaint</a>
+          <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Track complaints</a>
+          <a class="nav-admin {% if request.endpoint == 'admin' %}active{% endif %}" href="{{ url_for('admin') }}">Administration</a>
+        </nav>
+        <a class="header-action" href="{{ url_for('submit') }}"><span class="action-plus">＋</span> Raise a concern <span class="action-arrow">↗</span></a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}"><span class="flash-mark">{% if category == 'success' %}✓{% else %}!{% endif %}</span><span>{{ message }}</span><button type="button" class="flash-dismiss" aria-label="Dismiss notification">×</button></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main class="main-content">{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="footer-brand" href="{{ url_for('home') }}"><span class="footer-brand-mark">C</span><span><b>civicdesk</b><small>Campus Resolution Hub</small></span></a>
+        <p>Every concern deserves a clear path forward.</p>
+        <span class="footer-copy">© {{ current_year|default(2026) }} CivicDesk. Academic project prototype.</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

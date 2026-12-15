@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c3a">
+  <meta name="description" content="A simple, transparent platform for submitting and tracking complaints.">
+  <title>{% block title %}CivicDesk | Complaint Management{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="CivicDesk home">
+        <span class="brand-mark">C</span>
+        <span class="brand-copy"><strong>CivicDesk</strong><small>COMPLAINT MANAGEMENT</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Overview</a>
+        <a class="{% if request.endpoint == 'submit' %}active{% endif %}" href="{{ url_for('submit') }}">Submit a complaint</a>
+        <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Track complaints</a>
+        <a class="nav-admin {% if request.endpoint == 'admin' %}active{% endif %}" href="{{ url_for('admin') }}">Admin</a>
+      </nav>
+      <a class="topbar-cta" href="{{ url_for('submit') }}">+ New complaint</a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}"><span>{{ message }}</span><button type="button" class="flash-close" aria-label="Dismiss message">×</button></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="brand-mark small">C</span><strong>CivicDesk</strong></div>
+      <span>Making every concern count.</span>
+      <span>© {{ current_year }} CivicDesk</span>
+    </footer>
+  </div>
+</body>
+</html>

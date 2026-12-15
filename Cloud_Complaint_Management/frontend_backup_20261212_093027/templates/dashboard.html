@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Complaint Dashboard</h1>
+        <a href="/submit">Submit Another Complaint</a>
+        {% for complaint in complaints %}
+        <div class="complaint">
+            <h3>{{ complaint.title }}</h3>
+            <p><strong>Name:</strong> {{ complaint.name }}</p>
+            <p><strong>Category:</strong> {{ complaint.category }}</p>
+            <p>{{ complaint.description }}</p>
+            <p><strong>Status:</strong> {{ complaint.status }}</p>
+            <p><strong>Complaint ID:</strong> {{ complaint.id }}</p>
+        </div>
+        {% else %}
+        <p>No complaints submitted yet.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>

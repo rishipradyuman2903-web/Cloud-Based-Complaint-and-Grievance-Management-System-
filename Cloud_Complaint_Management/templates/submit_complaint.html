@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Raise a concern | CivicDesk{% endblock %}
+{% block content %}
+<section class="page-intro form-intro">
+  <div><div class="breadcrumbs"><a href="{{ url_for('home') }}">Overview</a><span>/</span><b>New submission</b></div><span class="section-kicker">WE’RE READY TO LISTEN</span><h1>Raise a concern<span class="title-period">.</span></h1><p>Tell us what needs attention. A clear report helps the right team understand the issue and decide what to do next.</p></div>
+  <div class="intro-side-card"><span class="intro-side-icon"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.8 7.7-7 10-4.2-2.3-7-5.4-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><span><b>Your submission is recorded</b><small>Once submitted, it appears in the complaint tracker with a unique reference.</small></span></div>
+</section>
+<section class="submission-layout">
+  <form class="surface-card submission-form" method="POST" action="{{ url_for('submit') }}" novalidate>
+    <div class="form-card-heading"><div class="form-heading-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><div><span class="section-kicker">NEW COMPLAINT</span><h2>Submission details</h2><p>Complete the fields below to create a new record.</p></div><span class="required-note"><i>*</i> Required</span></div>
+    <div class="form-divider"></div>
+    <div class="form-fields">
+      <label class="form-field"><span class="field-label">Your full name <i>*</i></span><span class="input-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3-5.3 7-5.3s6.3 1.8 7 5.3"/></svg><input type="text" name="name" maxlength="100" placeholder="e.g. Rishi Pradyuman" required autocomplete="name"></span><small>Enter the name the administration can identify you by.</small></label>
+      <label class="form-field"><span class="field-label">Complaint title <i>*</i></span><span class="input-wrap"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 16h4"/></svg><input type="text" name="title" maxlength="150" placeholder="Briefly describe the issue" required></span><small>Keep it concise and specific.</small></label>
+      <label class="form-field"><span class="field-label">Issue category <i>*</i></span><span class="input-wrap select-wrap"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><select name="category" required><option value="" disabled selected>Select the most relevant category</option><option>Infrastructure</option><option>Academics</option><option>Hostel</option><option>Transport</option><option>Facilities</option><option>Safety</option><option>IT Services</option><option>Library</option><option>Canteen</option><option>Other</option></select></span><small>This helps route the concern to the appropriate team.</small></label>
+      <label class="form-field"><span class="field-label">Describe the concern <i>*</i></span><span class="textarea-wrap"><textarea name="description" rows="7" maxlength="1500" placeholder="What happened? Where did it happen? When did you first notice it? Include any details that may help the team investigate." required data-count-target="description-count"></textarea></span><span class="field-bottomline"><small>Share relevant details, but avoid passwords or sensitive personal information.</small><small class="char-count"><b id="description-count">0</b> / 1,500</small></span></label>
+    </div>
+    <div class="form-submit-row"><span class="form-security"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Your information is used for complaint processing.</span><button class="btn btn-primary btn-submit" type="submit">Submit complaint <span>↗</span></button></div>
+  </form>
+  <aside class="submission-aside">
+    <div class="aside-process-card"><div class="aside-card-top"><span class="section-kicker light-kicker">WHAT HAPPENS NEXT</span><span class="aside-step-count">01—03</span></div><h3>Your report has<br>a clear route.</h3><div class="aside-timeline">
+      <div class="aside-timeline-item active"><span>01</span><div><b>Record created</b><small>Your report is saved and assigned a reference number.</small></div></div>
+      <div class="aside-timeline-item"><span>02</span><div><b>Team review</b><small>The administration reviews the details and takes ownership.</small></div></div>
+      <div class="aside-timeline-item"><span>03</span><div><b>Status updated</b><small>Track progress until the concern is marked resolved.</small></div></div>
+    </div><div class="aside-card-glow"></div></div>
+    <div class="aside-guidance"><span class="guidance-icon"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7c.8.6 1 1.3 1 2.3h6c0-1 .2-1.7 1-2.3A7 7 0 0 0 12 3ZM9 21h6M9.5 18h5"/></svg></span><div><b>Help us understand the issue</b><p>Mention the location, relevant dates, and what you have already tried. Submit separate reports for unrelated problems.</p></div></div>
+    <div class="aside-contact"><span class="contact-dot"></span><span><b>Need to check an existing report?</b><small>Visit the complaint tracker to review recorded submissions.</small><a href="{{ url_for('dashboard') }}">Go to complaint tracker ↗</a></span></div>
+  </aside>
+</section>
+{% endblock %}

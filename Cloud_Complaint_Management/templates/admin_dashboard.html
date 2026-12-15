@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Administration | CivicDesk{% endblock %}
+{% block content %}
+<section class="admin-welcome">
+  <div><div class="breadcrumbs"><a href="{{ url_for('home') }}">Overview</a><span>/</span><b>Administration</b></div><span class="section-kicker">MANAGEMENT CONSOLE</span><h1>Good work starts<br>with <span>clear oversight.</span></h1><p>Review incoming concerns, update progress, and keep campus issues moving toward resolution.</p></div>
+  <div class="admin-welcome-side"><span class="admin-console-tag"><i></i> ADMIN WORKSPACE</span><div class="admin-console-graphic"><div class="console-ring ring-one"></div><div class="console-ring ring-two"></div><div class="console-center"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.8 7.7-7 10-4.2-2.3-7-5.4-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div><span class="console-mini mini-one">REVIEW</span><span class="console-mini mini-two">RESOLVE</span></div></div>
+</section>
+<section class="admin-stat-grid">
+  <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon admin-icon-blue"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><span class="admin-stat-label">TOTAL RECEIVED</span></div><strong>{{ total }}</strong><small>All recorded submissions</small><span class="admin-stat-accent accent-blue"></span></article>
+  <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon admin-icon-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="admin-stat-label">PENDING REVIEW</span></div><strong>{{ pending }}</strong><small>Waiting for action</small><span class="admin-stat-accent accent-amber"></span></article>
+  <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon admin-icon-violet"><svg viewBox="0 0 24 24"><path d="M4 18h4l3-5 3 2 5-8"/><path d="M15 7h4v4"/></svg></span><span class="admin-stat-label">IN PROGRESS</span></div><strong>{{ progress }}</strong><small>Currently being addressed</small><span class="admin-stat-accent accent-violet"></span></article>
+  <article class="admin-stat-card"><div class="admin-stat-top"><span class="admin-stat-icon admin-icon-green"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="admin-stat-label">RESOLVED</span></div><strong>{{ resolved }}</strong><small>Marked as complete</small><span class="admin-stat-accent accent-green"></span></article>
+</section>
+<section class="admin-insights-grid">
+  <article class="surface-card status-overview-card"><div class="card-title-row"><div><span class="section-kicker">WORKLOAD OVERVIEW</span><h2>Resolution snapshot</h2><p>How the current complaint register is distributed.</p></div><span class="snapshot-period">ALL TIME</span></div>
+    {% set total_safe = total if total else 1 %}
+    <div class="resolution-visual"><div class="resolution-donut" style="--pending: {{ (pending / total_safe * 100)|round(1) }}%; --progress: {{ (progress / total_safe * 100)|round(1) }}%; --resolved: {{ (resolved / total_safe * 100)|round(1) }}%;"><div><strong>{{ total }}</strong><small>COMPLAINTS</small></div></div><div class="resolution-legend"><div><span class="legend-dot dot-pending"></span><span>Pending</span><b>{{ pending }}</b></div><div><span class="legend-dot dot-progress"></span><span>In progress</span><b>{{ progress }}</b></div><div><span class="legend-dot dot-resolved"></span><span>Resolved</span><b>{{ resolved }}</b></div></div></div>
+    <div class="resolution-bar-label"><span>Overall completion</span><b>{% if total %}{{ (resolved / total * 100)|round|int }}%{% else %}0%{% endif %}</b></div><div class="resolution-bar"><span style="width: {% if total %}{{ (resolved / total * 100)|round(1) }}{% else %}0{% endif %}%"></span></div>
+  </article>
+  <article class="admin-guidance-card"><span class="guidance-top-label">ADMIN CHECKLIST</span><div class="guidance-emblem"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg></div><h3>Keep every report moving.</h3><p>Review new submissions, select a status that reflects the latest action, and save the update.</p><div class="guidance-points"><span><i>✓</i> Review the issue details</span><span><i>✓</i> Update the complaint status</span><span><i>✓</i> Keep the record accurate</span></div></article>
+</section>
+<section class="surface-card admin-management-card">
+  <div class="records-heading admin-records-heading"><div><span class="section-kicker">INCOMING SUBMISSIONS</span><h2>Complaint management</h2><p>Open a record, review the details, and update its current status.</p></div><div class="records-tools"><label class="search-control"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="complaint-search" type="search" placeholder="Search by title, name, ID..." aria-label="Search complaints"></label><label class="filter-control"><span>STATUS</span><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In progress</option><option value="Resolved">Resolved</option></select></label></div></div>
+  {% if complaints %}
+  <div class="admin-record-list" id="complaint-list">
+    {% for complaint in complaints %}
+    <article class="admin-record" data-status="{{ complaint.status }}" data-search="{{ (complaint.title ~ ' ' ~ complaint.name ~ ' ' ~ complaint.category ~ ' #' ~ complaint.id)|lower }}">
+      <div class="admin-record-symbol"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></div>
+      <div class="admin-record-main"><div class="admin-record-topline"><span class="table-reference">#{{ '%04d'|format(complaint.id) }}</span><span class="record-category">{{ complaint.category }}</span><span class="record-date">{{ complaint.created_at.strftime('%d %b %Y') }}</span></div><h3>{{ complaint.title }}</h3><p>{{ complaint.description }}</p><div class="record-submitter"><span class="user-initial">{{ complaint.name[:1]|upper }}</span> Submitted by <b>{{ complaint.name }}</b></div></div>
+      <div class="admin-record-controls"><span class="status-chip {% if complaint.status == 'Resolved' %}status-resolved{% elif complaint.status == 'In Progress' %}status-inprogress{% else %}status-pending{% endif %}"><i></i>{{ complaint.status }}</span><form method="POST" action="{{ url_for('update_status', complaint_id=complaint.id) }}" class="status-update-form"><label for="status-{{ complaint.id }}">Update status</label><div class="status-action-row"><select id="status-{{ complaint.id }}" name="status"><option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option><option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In progress</option><option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option></select><button type="submit" class="save-status-button" aria-label="Save status for complaint {{ complaint.id }}">Save <span>↗</span></button></div></form></div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="filter-empty" id="empty-filter" hidden><span class="empty-search-icon">⌕</span><b>No matching complaints</b><small>Try a different search term or status.</small></div>
+  {% else %}
+  <div class="empty-records admin-empty-records"><div class="empty-record-art"><span>✓</span></div><span class="section-kicker">ALL CLEAR FOR NOW</span><h3>No complaints to review.</h3><p>New submissions will appear here automatically, ready for administrative review.</p></div>
+  {% endif %}
+</section>
+<div class="prototype-notice"><span>i</span><p><b>Prototype access notice:</b> this administration page is currently available without login. Add secure authentication and role-based permissions before any public deployment.</p></div>
+{% endblock %}

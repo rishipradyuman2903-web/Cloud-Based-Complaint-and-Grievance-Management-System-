@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Submit a complaint | CivicDesk{% endblock %}
+{% block content %}
+<section class="page-heading compact-heading">
+  <div><span class="section-label">WE’RE LISTENING</span><h1>Submit a complaint<span class="heading-period">.</span></h1><p>Tell us what needs attention. Please share enough detail for the team to understand the issue.</p></div>
+  <div class="heading-side-note"><span class="note-icon">✳</span><span><b>It starts here.</b><small>Your submission will be added to the tracking dashboard.</small></span></div>
+</section>
+<section class="form-layout">
+  <form class="panel complaint-form" method="POST" action="{{ url_for('submit') }}" novalidate>
+    <div class="panel-heading"><div><span class="section-label">COMPLAINT DETAILS</span><h2>What would you like to report?</h2></div><span class="required-note"><i>*</i> Required fields</span></div>
+    <div class="form-grid">
+      <label class="field field-full"><span>Your name <i>*</i></span><input type="text" name="name" maxlength="100" placeholder="Enter your full name" required autocomplete="name"><small>Use the name the team can identify you by.</small></label>
+      <label class="field field-full"><span>Complaint title <i>*</i></span><input type="text" name="title" maxlength="150" placeholder="e.g. Streetlight not working near Block B" required><small>Keep it short and specific.</small></label>
+      <label class="field field-full"><span>Category <i>*</i></span><select name="category" required><option value="" disabled selected>Select a category</option><option>Infrastructure</option><option>Academics</option><option>Hostel</option><option>Transport</option><option>Facilities</option><option>Safety</option><option>Other</option></select></label>
+      <label class="field field-full"><span>Description <i>*</i></span><textarea name="description" rows="6" maxlength="1500" placeholder="Describe the issue, where it happened, and any useful details..." required data-count-target="description-count"></textarea><div class="field-meta"><small>Include relevant details so the team can investigate.</small><small><span id="description-count">0</span>/1500</small></div></label>
+    </div>
+    <div class="form-footer"><span class="privacy-note"><span>⌑</span> Please don’t include passwords or sensitive personal information.</span><button class="button button-primary" type="submit">Submit complaint <span>↗</span></button></div>
+  </form>
+  <aside class="form-aside">
+    <div class="aside-card aside-dark"><span class="aside-eyebrow">WHAT HAPPENS NEXT</span><h3>Your voice is the first step to change.</h3><div class="aside-step"><b>01</b><span><strong>Submission received</strong><small>Your complaint is saved with a reference number.</small></span></div><div class="aside-step"><b>02</b><span><strong>Team review</strong><small>An administrator reviews and updates its progress.</small></span></div><div class="aside-step"><b>03</b><span><strong>Status updated</strong><small>Follow the latest status on the dashboard.</small></span></div><div class="aside-decoration">✳</div></div>
+    <div class="aside-tip"><span class="tip-icon">✦</span><div><b>Helpful tip</b><p>One complaint per issue makes it easier to track progress clearly.</p></div></div>
+  </aside>
+</section>
+{% endblock %}

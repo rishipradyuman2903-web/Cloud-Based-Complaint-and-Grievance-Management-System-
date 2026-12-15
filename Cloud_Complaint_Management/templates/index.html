@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}CivicDesk | Every concern deserves a clear response{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-pulse"></span> A BETTER WAY TO BE HEARD <span class="eyebrow-line"></span></div>
+    <h1>Make campus better.<br><span>One concern at a time.</span></h1>
+    <p class="hero-description">A single, transparent place to raise campus issues, follow every update, and help the right team take action.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary btn-large" href="{{ url_for('submit') }}">Submit a complaint <span>↗</span></a>
+      <a class="btn btn-ghost btn-large" href="{{ url_for('dashboard') }}"><span class="btn-play">▷</span> Track a submission</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avatars"><span>IT</span><span>AD</span><span>ST</span></div>
+      <div><strong>A clearer process for everyone</strong><small>Record it · Route it · Resolve it</small></div>
+      <span class="proof-divider"></span>
+      <span class="proof-shield"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.8 7.7-7 10-4.2-2.3-7-5.4-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+      <span class="proof-note">Every report<br>gets recorded</span>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-label="Illustration of a complaint being reviewed">
+    <div class="art-halo halo-one"></div><div class="art-halo halo-two"></div>
+    <div class="art-caption"><span class="caption-dot"></span> THE RESOLUTION WORKFLOW <span class="caption-tick">✦</span></div>
+    <div class="preview-window">
+      <div class="preview-window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>civicdesk / workspace</span><span class="window-lock">▣ Secure record</span></div>
+      <div class="preview-body">
+        <div class="preview-greeting"><div><small>MONDAY, 12 DECEMBER</small><h3>Complaint overview</h3></div><span class="preview-avatar">S</span></div>
+        <div class="preview-issue-card">
+          <div class="issue-icon-wrap"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM9 20h6M12 16v4M8 9h8M8 12h5"/></svg></div>
+          <div class="issue-copy"><small>RECENT SUBMISSION · #00428</small><strong>Classroom projector issue</strong><span>Infrastructure <i>·</i> Block B</span></div>
+          <span class="status-chip status-inprogress"><i></i> In progress</span>
+        </div>
+        <div class="preview-progress-head"><span>Resolution journey</span><b>2 of 3 steps</b></div>
+        <div class="journey-track"><span></span></div>
+        <div class="preview-steps">
+          <div class="preview-step done"><span class="step-marker">✓</span><div><b>Submitted</b><small>Report received</small></div><time>Done</time></div>
+          <div class="preview-step active"><span class="step-marker">02</span><div><b>Under review</b><small>Assigned to the team</small></div><time>Now</time></div>
+          <div class="preview-step"><span class="step-marker">03</span><div><b>Resolved</b><small>Outcome recorded</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-note note-top"><span class="floating-icon icon-check">✓</span><span><b>Clear status updates</b><small>No more chasing for answers</small></span></div>
+    <div class="floating-note note-bottom"><span class="floating-icon icon-bolt">↗</span><span><b>One central record</b><small>Organised from day one</small></span></div>
+    <span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✦</span>
+  </div>
+</section>
+
+<section class="impact-section" aria-label="Complaint statistics">
+  <div class="impact-intro"><span class="section-kicker">THE BIG PICTURE</span><h2>Progress you<br>can measure.</h2><p>A shared view of the concerns being raised and resolved.</p></div>
+  <div class="impact-metric"><span class="metric-icon metric-blue"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>{{ total|default(0) }}</strong><span>Total submissions</span><small>All recorded concerns</small></div>
+  <div class="impact-metric"><span class="metric-icon metric-orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><strong>{{ pending|default(0) }}</strong><span>Awaiting action</span><small>Pending review</small></div>
+  <div class="impact-metric"><span class="metric-icon metric-green"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><strong>{{ resolved|default(0) }}</strong><span>Resolved concerns</span><small>Marked complete</small></div>
+</section>
+
+<section class="section-wrap value-section">
+  <div class="section-heading"><div><span class="section-kicker">WHY CIVICDESK</span><h2>Less uncertainty.<br><span>More accountability.</span></h2></div><p>Turn scattered complaints into a process that is structured, visible, and easier to manage.</p></div>
+  <div class="value-grid">
+    <article class="value-card"><div class="value-icon value-indigo"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><span class="value-index">01 / REPORT</span><h3>One place to speak up</h3><p>Submit a concern with the details the administration needs to understand the issue.</p><span class="value-link">Structured submissions <b>↗</b></span></article>
+    <article class="value-card"><div class="value-icon value-cyan"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 10l3 2-3 2"/></svg></div><span class="value-index">02 / FOLLOW</span><h3>Know what happens next</h3><p>See the current status of a submission and follow its progress through the process.</p><span class="value-link">Visible progress <b>↗</b></span></article>
+    <article class="value-card"><div class="value-icon value-mint"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4M13 16V8M18 16V5"/></svg></div><span class="value-index">03 / IMPROVE</span><h3>Turn patterns into action</h3><p>Give administrators a consolidated view of issues, workload, and resolution status.</p><span class="value-link">Better oversight <b>↗</b></span></article>
+  </div>
+</section>
+
+<section class="process-section section-wrap">
+  <div class="process-heading"><span class="section-kicker">A SIMPLE WORKFLOW</span><h2>From “there’s a problem”<br>to “it’s taken care of.”</h2><p>Each report moves through a consistent journey.</p></div>
+  <div class="process-rail">
+    <div class="process-node"><span class="node-number">01</span><div class="node-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></div><h3>Submit</h3><p>The user records the concern and relevant details.</p></div>
+    <span class="rail-arrow">→</span>
+    <div class="process-node"><span class="node-number">02</span><div class="node-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M8 10.5l2 2 3.5-4"/></svg></div><h3>Review</h3><p>The administration reviews and assigns the issue.</p></div>
+    <span class="rail-arrow">→</span>
+    <div class="process-node"><span class="node-number">03</span><div class="node-icon"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17l11-11"/></svg></div><h3>Resolve</h3><p>The status is updated when action is completed.</p></div>
+  </div>
+</section>
+
+{% if recent %}
+<section class="section-wrap activity-section">
+  <div class="section-heading compact-section-heading"><div><span class="section-kicker">LATEST ACTIVITY</span><h2>Recently raised concerns.</h2></div><a class="inline-link" href="{{ url_for('dashboard') }}">Explore all submissions <span>↗</span></a></div>
+  <div class="recent-grid">
+    {% for complaint in recent %}
+    <article class="recent-card">
+      <div class="recent-card-top"><span class="record-id">REF / {{ '%04d'|format(complaint.id) }}</span><span class="status-chip {% if complaint.status == 'Resolved' %}status-resolved{% elif complaint.status == 'In Progress' %}status-inprogress{% else %}status-pending{% endif %}"><i></i>{{ complaint.status }}</span></div>
+      <h3>{{ complaint.title }}</h3><div class="recent-meta"><span>{{ complaint.category }}</span><i></i><time>{{ complaint.created_at.strftime('%d %b %Y') }}</time></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="closing-banner"><div class="closing-orbit orbit-x"></div><div class="closing-orbit orbit-y"></div><div class="closing-copy"><span class="section-kicker light-kicker">YOUR CAMPUS, YOUR VOICE</span><h2>Have something that<br>needs attention?</h2><p>Start with a report. We’ll make the process easier to follow.</p></div><a class="btn btn-white btn-large" href="{{ url_for('submit') }}">Raise a concern <span>↗</span></a></section>
+{% endblock %}

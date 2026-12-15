@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}CivicDesk | Speak up. Get it resolved.{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> A clearer way to be heard</div>
+    <h1>Speak up.<br><span>Get it resolved.</span></h1>
+    <p class="hero-lead">One place to raise concerns, follow every update, and help make your community better.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('submit') }}">Submit a complaint <span>↗</span></a>
+      <a class="button button-quiet" href="{{ url_for('dashboard') }}">Track a complaint <span>→</span></a>
+    </div>
+    <div class="hero-trust"><span class="avatar-stack"><i>✓</i><i>✓</i><i>✓</i></span><span>Every submission gets a reference number.</span></div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a complaint being reviewed">
+    <div class="art-glow"></div>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="art-card art-card-back"><span class="mini-icon">↗</span><b>Issue received</b><small>We’re on it</small></div>
+    <div class="art-card art-card-main">
+      <div class="art-card-top"><span class="art-kicker">YOUR VOICE MATTERS</span><span class="art-three-dots">•••</span></div>
+      <div class="art-document"><span></span><span></span><span></span></div>
+      <div class="art-progress-label"><b>Resolution progress</b><small>On the right track</small></div>
+      <div class="progress-track"><span></span></div>
+      <div class="art-bottom"><span class="status-pill status-progress"><i></i> In progress</span><span class="art-check">✓</span></div>
+    </div>
+    <div class="floating-note"><span class="floating-check">✓</span><span><b>Clear updates</b><small>Every step matters</small></span></div>
+    <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+  </div>
+</section>
+
+<section class="stats-strip" aria-label="Complaint statistics">
+  <div class="stat-intro"><span class="section-label">THE BIG PICTURE</span><b>Transparency starts<br>with visibility.</b></div>
+  <div class="stat-item"><span class="stat-number">{{ total }}</span><span class="stat-caption">Total complaints</span></div>
+  <div class="stat-item"><span class="stat-number">{{ pending }}</span><span class="stat-caption">Awaiting action</span></div>
+  <div class="stat-item"><span class="stat-number">{{ resolved }}</span><span class="stat-caption">Resolved</span></div>
+  <div class="stat-decoration">✳</div>
+</section>
+
+<section class="section-block process-section">
+  <div class="section-heading"><div><span class="section-label">SIMPLE BY DESIGN</span><h2>From concern to resolution.</h2></div><p>No confusing process. Just a few clear steps to get your concern moving.</p></div>
+  <div class="process-grid">
+    <article class="process-card"><span class="process-number">01</span><div class="process-icon icon-blue">＋</div><h3>Tell us what happened</h3><p>Share the issue and choose the category that best describes it.</p></article>
+    <article class="process-card"><span class="process-number">02</span><div class="process-icon icon-lime">◎</div><h3>Follow its progress</h3><p>Find your submission on the dashboard and see its current status.</p></article>
+    <article class="process-card"><span class="process-number">03</span><div class="process-icon icon-peach">✓</div><h3>See the outcome</h3><p>The team updates the status as your complaint moves toward resolution.</p></article>
+  </div>
+</section>
+
+<section class="bottom-cta"><div><span class="section-label">READY WHEN YOU ARE</span><h2>Your concern deserves<br>a clear next step.</h2></div><a class="button button-light" href="{{ url_for('submit') }}">Raise a complaint <span>↗</span></a><div class="cta-orb"></div></section>
+{% endblock %}

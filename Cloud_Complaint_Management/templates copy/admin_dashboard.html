@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | CivicDesk{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading admin-heading">
+  <div><span class="section-label">WORKSPACE / ADMINISTRATION</span><h1>Admin overview<span class="heading-period">.</span></h1><p>Review incoming concerns and keep each complaint moving forward.</p></div>
+  <span class="admin-badge"><i></i> Admin workspace</span>
+</section>
+<section class="admin-stats">
+  <article class="admin-stat"><span class="admin-stat-icon blue">▤</span><small>TOTAL COMPLAINTS</small><strong>{{ total }}</strong><span class="stat-foot">All submissions received</span></article>
+  <article class="admin-stat"><span class="admin-stat-icon amber">◷</span><small>PENDING</small><strong>{{ pending }}</strong><span class="stat-foot">Awaiting review</span></article>
+  <article class="admin-stat"><span class="admin-stat-icon violet">↗</span><small>IN PROGRESS</small><strong>{{ progress }}</strong><span class="stat-foot">Currently being addressed</span></article>
+  <article class="admin-stat"><span class="admin-stat-icon green">✓</span><small>RESOLVED</small><strong>{{ resolved }}</strong><span class="stat-foot">Marked as resolved</span></article>
+</section>
+<section class="panel admin-panel">
+  <div class="tracker-toolbar"><div><span class="section-label">ACTION REQUIRED</span><h2>Manage complaints</h2><p class="toolbar-subtitle">Review each record and update its current status.</p></div><div class="filter-controls"><label class="search-box"><span>⌕</span><input id="complaint-search" type="search" placeholder="Search complaints..." aria-label="Search complaints"></label><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In progress</option><option value="Resolved">Resolved</option></select></div></div>
+  {% if complaints %}
+  <div class="admin-list" id="complaint-list">
+    {% for complaint in complaints %}
+    <article class="admin-complaint" data-status="{{ complaint.status }}" data-search="{{ (complaint.title ~ ' ' ~ complaint.name ~ ' ' ~ complaint.category ~ ' #' ~ complaint.id)|lower }}">
+      <div class="admin-complaint-main"><div class="admin-complaint-meta"><span class="reference-id">#{{ '%04d'|format(complaint.id) }}</span><span class="category-tag">{{ complaint.category }}</span><span class="date-cell">{{ complaint.created_at.strftime('%d %b %Y') }}</span></div><h3>{{ complaint.title }}</h3><p class="complaint-description">{{ complaint.description }}</p><div class="submitted-by"><span class="person-avatar">{{ complaint.name[:1]|upper }}</span><span>Submitted by <b>{{ complaint.name }}</b></span></div></div>
+      <div class="admin-complaint-action"><span class="status-pill {% if complaint.status == 'Resolved' %}status-resolved{% elif complaint.status == 'In Progress' %}status-progress{% else %}status-pending{% endif %}"><i></i>{{ complaint.status }}</span><form method="POST" action="{{ url_for('update_status', complaint_id=complaint.id) }}" class="status-form"><label for="status-{{ complaint.id }}">Update status</label><select id="status-{{ complaint.id }}" name="status"><option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option><option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In progress</option><option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option></select><button type="submit" class="button button-small">Save update <span>→</span></button></form></div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="empty-filter" id="empty-filter" hidden><span>⌕</span><b>No matching complaints</b><small>Try a different search or status filter.</small></div>
+  {% else %}
+  <div class="empty-state"><div class="empty-illustration">✓</div><h3>You’re all caught up</h3><p>There are no complaints to review right now. New submissions will appear here.</p></div>
+  {% endif %}
+</section>
+<div class="admin-notice"><span>ⓘ</span><p><b>Demo environment:</b> the admin page is currently open for project demonstration. Add authentication and role-based access before any public deployment.</p></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Track complaints | CivicDesk{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div><span class="section-label">YOUR SUBMISSIONS, IN ONE PLACE</span><h1>Complaint tracker<span class="heading-period">.</span></h1><p>Keep an eye on the issues raised and see where each one stands.</p></div>
+  <a class="button button-primary" href="{{ url_for('submit') }}">+ New complaint</a>
+</section>
+<section class="tracker-summary">
+  <div><span class="summary-label">ALL SUBMISSIONS</span><strong>{{ complaints|length }}</strong><small>Listed newest first</small></div>
+  <div class="summary-message"><span class="summary-message-icon">◎</span><span><b>Stay in the loop</b><small>Statuses reflect the latest update made by the administrator.</small></span></div>
+</section>
+<section class="panel tracker-panel">
+  <div class="tracker-toolbar"><div><span class="section-label">COMPLAINT RECORDS</span><h2>All complaints</h2></div><div class="filter-controls"><label class="search-box"><span>⌕</span><input id="complaint-search" type="search" placeholder="Search complaints..." aria-label="Search complaints"></label><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In progress</option><option value="Resolved">Resolved</option></select></div></div>
+  {% if complaints %}
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>REFERENCE</th><th>COMPLAINT</th><th>SUBMITTED BY</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="complaint-list">
+    {% for complaint in complaints %}
+    <tr data-status="{{ complaint.status }}" data-search="{{ (complaint.title ~ ' ' ~ complaint.name ~ ' ' ~ complaint.category ~ ' #' ~ complaint.id)|lower }}">
+      <td><span class="reference-id">#{{ '%04d'|format(complaint.id) }}</span></td>
+      <td><div class="table-main"><strong>{{ complaint.title }}</strong><small>{{ complaint.category }}</small></div></td>
+      <td>{{ complaint.name }}</td>
+      <td class="date-cell">{{ complaint.created_at.strftime('%d %b %Y') }}</td>
+      <td><span class="status-pill {% if complaint.status == 'Resolved' %}status-resolved{% elif complaint.status == 'In Progress' %}status-progress{% else %}status-pending{% endif %}"><i></i>{{ complaint.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody></table></div>
+  <div class="empty-filter" id="empty-filter" hidden><span>⌕</span><b>No matching complaints</b><small>Try another search or status filter.</small></div>
+  {% else %}
+  <div class="empty-state"><div class="empty-illustration">＋</div><h3>No complaints yet</h3><p>Once a complaint is submitted, it will appear here with its reference number and status.</p><a class="button button-primary" href="{{ url_for('submit') }}">Submit your first complaint <span>↗</span></a></div>
+  {% endif %}
+  <div class="panel-bottom-note"><span>ⓘ</span> Need to raise a new issue? <a href="{{ url_for('submit') }}">Submit a complaint</a>.</div>
+</section>
+{% endblock %}
